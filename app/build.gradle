@@ -1,0 +1,29 @@
+plugins { id 'com.android.application' }
+
+// Play Store'a yuklenecek her yeni pakette versionCode bir artmali.
+def imza = System.getenv('IMZA_DOSYASI')
+
+android {
+    namespace 'com.appdeposu.simitkap'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.appdeposu.simitkap'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        magaza {
+            if (imza) {
+                storeFile file(imza)
+                storePassword System.getenv('IMZA_SIFRESI')
+                keyAlias 'simitkap'
+                keyPassword System.getenv('IMZA_SIFRESI')
+            }
+        }
+    }
+    buildTypes { release { if (imza) signingConfig signingConfigs.magaza } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { abortOnError false }
+}

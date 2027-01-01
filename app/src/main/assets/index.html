@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Simit Kap</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+@font-face{font-family:'Baloo 2';src:url(baloo2.ttf);font-weight:400 800}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{color-scheme:light;background:#1f3fbf;color:#14226b;font:600 17px/1.35 'Baloo 2',system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+button{font:800 20px/1 'Baloo 2',system-ui,sans-serif;border:0;cursor:pointer;min-height:48px;color:#14226b;border-radius:30px;padding:16px 26px 12px;background:#fff;box-shadow:0 5px 0 #14226b55;touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #14226b55}
+button:focus-visible{outline:3px solid #14226b;outline-offset:3px}
+.go{background:#e8322b;color:#fff;font-size:27px;padding:21px 40px 16px;box-shadow:0 6px 0 #9c1611}
+#hud{position:fixed;inset:0 0 auto;padding:14px 16px;display:flex;justify-content:space-between;pointer-events:none}
+#sc{position:absolute;left:50%;top:8px;transform:translateX(-50%);font-size:64px;line-height:1;font-weight:800;color:#fff;text-shadow:0 4px 0 #14226b}
+.ban{background:#dbe2fb;color:#4a5a9c;border-radius:12px;height:54px;display:grid;place-items:center;font-size:15px;flex:none;width:100%;max-width:420px}
+#mis{background:#fff;border-radius:20px;padding:10px 20px 7px;max-width:320px}#mis b{display:block;font-weight:800;font-size:15px;color:#e8322b}#mis.d b{color:#17713a}
+#goal{color:#14226b;font-weight:800;margin-top:6px}
+.pill{display:flex;align-items:center;gap:7px;background:#fff;border-radius:22px;padding:0 14px;height:40px;font-weight:800;font-size:19px}
+.pill::before{content:'';width:20px;height:20px;border-radius:50%;border:6px solid #b8621b}
+#snd{pointer-events:auto;min-height:44px;height:44px;font-size:15px;padding:3px 14px 0;box-shadow:none}
+.p{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:84px 20px 36px;text-align:center;pointer-events:none}.p button{pointer-events:auto}
+h1{margin:0;font-size:clamp(58px,18vw,84px);line-height:.86;font-weight:800;color:#e8322b;-webkit-text-stroke:10px #fff;paint-order:stroke fill}
+.p p{margin:12px 0 0;font-size:18px}
+.st{display:flex;flex-direction:column;gap:14px;align-items:center}
+.card{background:#fff;border-radius:28px;padding:22px 36px 18px;min-width:230px;box-shadow:0 8px 0 #14226b44}
+.card b{display:block;font-size:84px;line-height:.95;font-weight:800;color:#e8322b}.card span{display:block}
+#shop,#rank{background:#1f3fbf;color:#fff;justify-content:flex-start;gap:18px;padding-top:70px;overflow-y:auto;pointer-events:auto;touch-action:pan-y}
+#rank{justify-content:flex-start;gap:14px;padding:66px 16px 30px;overflow-y:auto;pointer-events:auto;touch-action:pan-y}#rank>*{width:100%;max-width:440px}
+#nf{display:flex;gap:8px}#nf input{flex:1;height:50px;border:0;border-radius:25px;padding:3px 18px 0;font:800 18px 'Baloo 2',system-ui,sans-serif;color:#14226b;background:#fff;user-select:text;-webkit-user-select:text;touch-action:auto}#nf button{background:#ffd23f;padding:14px 20px 10px;font-size:17px;box-shadow:none}
+#rt{display:flex;gap:6px}#rt button{flex:1;padding:10px 4px 7px;font-size:16px;box-shadow:none;background:#ffffff26;color:#fff}#rt .on{background:#fff;color:#14226b}
+#pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin-top:4px}#pod div{display:flex;flex-direction:column;align-items:center}#pod canvas{width:100%;height:66px}#pod span{font-weight:800;font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pod b{display:block;width:100%;border-radius:14px 14px 0 0;padding:10px 0 4px;color:#14226b;font-size:26px;line-height:1.1}#pod b small{display:block;font-size:14px;font-weight:600}
+#rl{list-style:none;margin:-14px 0 0;padding:0;background:#fff;color:#14226b;border-radius:0 0 18px 18px;overflow:hidden}#rl li{display:flex;gap:12px;padding:10px 16px 7px;border-top:1px solid #dbe2fb}#rl li span{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rl li.me{background:#ffd23f;font-weight:800}
+#rank p{margin:0;font-size:15px}
+#shop h2,#rank h2{margin:0;font-size:38px;line-height:1;font-weight:800}
+#gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:420px}
+#gr button{padding:8px 8px 12px;border-radius:22px;font-size:17px;background:#ffd23f;box-shadow:none}#gr button.on{outline:5px solid #fff}#gr canvas{display:block;width:100%;height:92px}#gr small{display:block;font-size:15px;font-weight:600;margin-top:4px}
+#ad{background:#0d1644;color:#fff;justify-content:center;gap:12px;pointer-events:auto}#ad b{font-size:72px;line-height:1}
+@media(max-height:560px){.p{padding:60px 16px 16px}h1{font-size:52px}.card b{font-size:52px}}
+</style></head><body>
+<canvas id="c" aria-label="Martı uçurma oyunu. Kanat çırpmak için dokun."></canvas>
+<div id="hud"><div class="pill" id="co"></div><div id="sc"></div><button id="snd"></button></div>
+<div class="p" id="menu"><div><h1>Simit<br>Kap</h1><p id="bst"></p></div><div class="st"><div id="mis"><b></b><span></span></div><button class="go" id="play" data-z="play"></button><div style="display:flex;gap:10px"><button class="rk" data-z="rank"></button><button id="bs" data-z="birds"></button></div></div></div>
+<div class="p" id="over" hidden><div class="card"><span id="ot"></span><b id="os"></b><span id="ob"></span><span id="goal"></span></div><div class="st"><button id="cont"></button><button class="go" id="again" data-z="again"></button><div style="display:flex;gap:10px"><button class="rk" data-z="rank"></button><button id="home" data-z="home"></button></div></div></div>
+<div class="p" id="shop" hidden><h2 data-z="birds"></h2><p style="margin:-8px 0 0" data-z="shopHint"></p><div id="gr"></div><div class="ban" data-z="ban"></div><button id="cl" data-z="close"></button></div>
+<div class="p" id="rank" hidden><h2 data-z="rank"></h2><form id="nf"><input id="nick" maxlength="14" autocomplete="off"><button data-z="save"></button></form><p id="nm" role="status"></p><div id="rt"><button data-k="w" data-z="week"></button><button data-k="m" data-z="month"></button><button data-k="l" data-z="lastw"></button></div><p id="re"></p><div id="pod"></div><ol id="rl"></ol><p id="rp"></p><div class="ban" data-z="ban"></div><button id="rc" data-z="close"></button></div>
+<div class="p" id="ad" hidden><span id="aw"></span><b id="at"></b><span data-z="adtest"></span></div>
+<script>
+{
+// ===== AYARLAR: reklam, premium ve zorluk tek yerde =====
+// odul: yasal kurallar hazir olunca metin yaz, ornek: prizes:'1. ... 2. ... 3. ...'
+const CFG={prizes:null,ads:false,premium:false,adSeconds:3,interEvery:4,interGap:120,missionsForGold:5,turboNeed:10,turboTime:3.2,speed:158,speedMax:288,gap:222,gapMin:150,ramp:45,cloudsMove:20,kitesWild:35,gravity:1450,flap:432};
+// p: kusu acmak icin TEK oyunda gereken puan
+const BIRDS=[{id:'marti',n:'Martı',p:0,b:'#fff',w:'#9fb2cf',t:'#5d6f93',k:'#ff9d1e'},{id:'karga',n:'Karga',p:10,b:'#3a3550',w:'#221e36',t:'#14111f',k:'#9a97ad'},{id:'papagan',n:'Papağan',p:20,b:'#25b35a',w:'#e8322b',t:'#1f5fe0',k:'#ffe27a'},{id:'flamingo',n:'Flamingo',p:35,b:'#ff8db4',w:'#f2568d',t:'#c72e67',k:'#33242c'},{id:'kanarya',n:'Kanarya',p:50,b:'#ffe23d',w:'#ffb01f',t:'#e8862b',k:'#e8322b'},{id:'kumru',n:'Kumru',p:75,b:'#c9a5d8',w:'#8f6bb0',t:'#634487',k:'#4a2c38'},{id:'altin',n:'Altın Martı',p:Infinity,m:CFG.missionsForGold,b:'#ffcf33',w:'#fff0a8',t:'#c98a12',k:'#e8322b'}];
+// gunun gorevi: hepsi tek oyunda yapilir
+const MIS=[['m0',g=>g.got>=8],['m1',g=>g.s>=15],['m2',g=>g.kite>=3],['m3',g=>g.tc>=2],['m4',g=>g.ferry>=2],['m5',g=>g.got>=12],['m6',g=>g.s>=20]];
+const SK=[['#ffd23f','#fff3b0','#e79a2b'],['#ff8f7a','#ffd6a3','#b8467a'],['#27286f','#6a53b0','#1a1b50']];
+const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,R=Math.random;
+// ===== diller: telefonun dili desteklenmiyorsa Ingilizce. Yeni dil icin bir satir ekle =====
+const KEYS="play rank birds again home close save shopHint ban nick week month lastw fair adtest tag best snd1 snd0 mis misD m0 m1 m2 m3 m4 m5 m6 misIn misNo gold goldOk ready l10 l20 l35 near rec gust task ot0 ob newb goalB goalR goalW rest cont contP inter rew sel pick inOne daily try1 try0 empty wait pts final endD endH load off unreach lost noperm fail need short player marti karga papagan flamingo kanarya kumru altin".split(' ');
+const TEXT={
+tr:["Oyna","Sıralama","Kuşlar","Tekrar uç","Ana ekran","Kapat","Kaydet","Tek oyunda yeterli puanı yap, yeni kuş açılsın.","Banner reklam alanı","Takma adını yaz","Bu hafta","Bu ay","Geçen hafta","Reklam izlemek puan kazandırmaz. Herkes eşit yarışır.","Bu bir deneme, reklam geliri yok","Dokun, kanat çırp, simitleri kap.","En iyi skorun {0}","Ses açık","Ses kapalı","Günün görevi","Günün görevi tamam","8 simit topla","15 puana ulaş","3 uçurtma geç","Poyraz’ı 2 kez estir","2 vapur geç","12 simit topla","20 puana ulaş","Bir oyunda {0}.","Yenisi yarın.","Altın Martı: {0}/{1}","Altın Martı senin!","Dokun ve uç","Hızlanıyor!","Bulutlar oynuyor!","Uçurtmalar coştu!","Rekora 3 kaldı!","Yeni rekor!","Poyraz!","Görev tamam!","Bu sefer","En iyi {0}, bu oyunda {1} simit","Yeni kuş açıldı: {0}!","{0} için {1} puan yap","Rekora {0} puan kaldı","Haftanın ilk 3'üne {0} puan kaldı","Uzun uçtun, biraz dinlen. Sıran ve rekorun seni bekler.","Reklam izle, {0} ile uç","{0} ile uç","Tur arası reklam burada oynayacak","Ödüllü reklam burada oynayacak","Seçili","Seç","Bir oyunda {0} puan","{0}/{1} günlük görev","Reklamla 1 oyun dene","1 oyun dene","Boş","seni bekliyor","puan","Kesinleşmiş sonuçlar","Bitmesine {0} gün var","Bitmesine {0} saat var","Liste yükleniyor.","Liste şu an yalnızca bu telefonda. Ortak liste yakında.","Listeye ulaşılamıyor, yeniden deneniyor.","Ortak listeye bağlantı kesildi.","Skorun bu telefonda duruyor. Listeye yazmak için oyunun sahibinden katılma izni iste.","Skorun gönderilemedi, sonra yeniden denenecek.","Listeye girmek için bir takma ad seç. Gerçek adını yazma.","En az 2 harf yaz.","Oyuncu","Martı","Karga","Papağan","Flamingo","Kanarya","Kumru","Altın Martı"],
+en:["Play","Ranking","Birds","Fly again","Home","Close","Save","Score enough in a single game to unlock a new bird.","Banner ad space","Your nickname","This week","This month","Last week","Watching ads gives no points. Everyone competes equally.","This is a test, no ad revenue","Tap, flap and grab the simits.","Your best score: {0}","Sound on","Sound off","Today's mission","Today's mission done","collect 8 simits","reach 15 points","pass 3 kites","trigger the Gust twice","pass 2 ferries","collect 12 simits","reach 20 points","In one game, {0}.","New one tomorrow.","Golden Gull: {0}/{1}","The Golden Gull is yours!","Tap to fly","Speeding up!","Clouds on the move!","Wild kites!","3 to your record!","New record!","Gust!","Mission done!","This time","Best {0}, simits this game: {1}","New bird unlocked: {0}!","Score {1} for the {0}","Points to your record: {0}","Points to this week's top 3: {0}","You've flown a long time, take a break. Your rank and record will wait.","Watch an ad, fly as {0}","Fly as {0}","An ad between rounds will play here","A rewarded ad will play here","Selected","Select","{0} points in one game","{0}/{1} daily missions","Watch an ad to try","Try for 1 game","Empty","waiting for you","points","Final results","Ends in {0} days","Ends in {0} h","Loading the list.","The list is only on this phone for now. A shared list is coming soon.","Can't reach the list, retrying.","Connection to the shared list was lost.","Your score is saved on this phone. Ask the game's owner for permission to join the list.","Your score couldn't be sent. It will be retried later.","Pick a nickname to join the list. Don't use your real name.","Type at least 2 letters.","Player","Seagull","Crow","Parrot","Flamingo","Canary","Dove","Golden Gull"],
+de:["Spielen","Rangliste","Vögel","Nochmal","Startseite","Schließen","Speichern","Hol genug Punkte in einem Spiel und schalte einen neuen Vogel frei.","Platz für Bannerwerbung","Dein Spitzname","Diese Woche","Dieser Monat","Letzte Woche","Werbung bringt keine Punkte. Alle spielen unter gleichen Bedingungen.","Nur ein Test, keine Werbeeinnahmen","Tippen, flattern, Simits schnappen.","Dein Rekord: {0}","Ton an","Ton aus","Tagesaufgabe","Tagesaufgabe geschafft","sammle 8 Simits","erreiche 15 Punkte","passiere 3 Drachen","löse 2-mal die Böe aus","passiere 2 Fähren","sammle 12 Simits","erreiche 20 Punkte","In einem Spiel: {0}.","Morgen gibt es eine neue.","Goldmöwe: {0}/{1}","Die Goldmöwe gehört dir!","Tippen und fliegen","Es wird schneller!","Wolken in Bewegung!","Wilde Drachen!","Noch 3 bis zum Rekord!","Neuer Rekord!","Böe!","Aufgabe geschafft!","Diesmal","Rekord {0}, Simits in diesem Spiel: {1}","Neuer Vogel: {0}!","{1} Punkte für: {0}","Punkte bis zum Rekord: {0}","Punkte bis zu den Top 3 der Woche: {0}","Du bist lange geflogen, mach eine Pause. Rang und Rekord warten auf dich.","Werbung ansehen: {0}","Fliegen: {0}","Hier läuft Werbung zwischen den Runden","Hier läuft Werbung mit Belohnung","Gewählt","Wählen","{0} Punkte in einem Spiel","{0}/{1} Tagesaufgaben","Mit Werbung testen","1 Spiel testen","Frei","wartet auf dich","Punkte","Endergebnis","Endet in {0} Tagen","Endet in {0} Std.","Liste wird geladen.","Die Liste ist vorerst nur auf diesem Handy. Die gemeinsame Liste kommt bald.","Liste nicht erreichbar, neuer Versuch läuft.","Verbindung zur gemeinsamen Liste verloren.","Dein Ergebnis ist auf diesem Handy gespeichert. Bitte den Besitzer des Spiels um Zugang zur Liste.","Ergebnis nicht gesendet. Wird später erneut versucht.","Wähle einen Spitznamen für die Liste. Nicht deinen echten Namen.","Mindestens 2 Zeichen.","Spieler","Möwe","Krähe","Papagei","Flamingo","Kanarienvogel","Taube","Goldmöwe"],
+es:["Jugar","Clasificación","Aves","Otra vez","Inicio","Cerrar","Guardar","Consigue los puntos en una sola partida y desbloquea un ave nueva.","Espacio para banner","Tu apodo","Esta semana","Este mes","Semana pasada","Ver anuncios no da puntos. Todos compiten igual.","Es una prueba, sin ingresos por anuncios","Toca, aletea y atrapa los simits.","Tu récord: {0}","Sonido sí","Sonido no","Misión de hoy","Misión de hoy cumplida","recoge 8 simits","llega a 15 puntos","pasa 3 cometas","activa la Ráfaga 2 veces","pasa 2 ferris","recoge 12 simits","llega a 20 puntos","En una partida, {0}.","Mañana habrá otra.","Gaviota Dorada: {0}/{1}","¡La Gaviota Dorada es tuya!","Toca para volar","¡Más rápido!","¡Nubes en movimiento!","¡Cometas locas!","¡A 3 del récord!","¡Nuevo récord!","¡Ráfaga!","¡Misión cumplida!","Esta vez","Récord {0}, simits en esta partida: {1}","¡Ave nueva: {0}!","Haz {1} puntos: {0}","Puntos para tu récord: {0}","Puntos para el top 3 semanal: {0}","Has volado mucho, descansa un poco. Tu puesto y tu récord te esperan.","Ver anuncio y volar: {0}","Volar: {0}","Aquí irá un anuncio entre partidas","Aquí irá un anuncio con premio","Elegida","Elegir","{0} puntos en una partida","{0}/{1} misiones diarias","Probar con anuncio","Probar 1 partida","Libre","te espera","puntos","Resultados finales","Termina en {0} días","Termina en {0} h","Cargando la lista.","Por ahora la lista está solo en este teléfono. Pronto habrá una lista común.","No se puede abrir la lista, reintentando.","Se perdió la conexión con la lista común.","Tu puntuación está guardada en este teléfono. Pide permiso al dueño del juego para entrar en la lista.","No se pudo enviar tu puntuación. Se reintentará luego.","Elige un apodo para entrar en la lista. No uses tu nombre real.","Escribe al menos 2 letras.","Jugador","Gaviota","Cuervo","Loro","Flamenco","Canario","Paloma","Gaviota Dorada"],
+fr:["Jouer","Classement","Oiseaux","Rejouer","Accueil","Fermer","Valider","Marque assez de points en une partie pour débloquer un nouvel oiseau.","Espace bannière pub","Ton pseudo","Semaine","Mois","Sem. passée","Regarder une pub ne donne pas de points. Tout le monde joue à égalité.","Ceci est un test, sans revenu publicitaire","Touche, bats des ailes, attrape les simits.","Ton record : {0}","Son activé","Son coupé","Mission du jour","Mission du jour réussie","ramasse 8 simits","atteins 15 points","passe 3 cerfs-volants","déclenche la Rafale 2 fois","passe 2 ferries","ramasse 12 simits","atteins 20 points","En une partie, {0}.","Une nouvelle demain.","Mouette d'or : {0}/{1}","La Mouette d'or est à toi !","Touche pour voler","Ça accélère !","Les nuages bougent !","Cerfs-volants fous !","Record à 3 points !","Nouveau record !","Rafale !","Mission réussie !","Cette fois","Record {0}, simits dans cette partie : {1}","Nouvel oiseau : {0} !","Marque {1} points : {0}","Points avant ton record : {0}","Points avant le top 3 de la semaine : {0}","Tu as beaucoup volé, fais une pause. Ton rang et ton record t'attendent.","Voir une pub et voler : {0}","Voler : {0}","Une pub entre les parties passera ici","Une pub avec récompense passera ici","Choisi","Choisir","{0} points en une partie","{0}/{1} missions du jour","Essayer avec une pub","Essayer 1 partie","Libre","t'attend","points","Résultats définitifs","Fin dans {0} jours","Fin dans {0} h","Chargement de la liste.","La liste est pour l'instant sur ce téléphone. La liste commune arrive bientôt.","Liste inaccessible, nouvel essai en cours.","Connexion à la liste commune perdue.","Ton score est gardé sur ce téléphone. Demande au propriétaire du jeu l'accès à la liste.","Score non envoyé. Nouvel essai plus tard.","Choisis un pseudo pour la liste. N'écris pas ton vrai nom.","Écris au moins 2 lettres.","Joueur","Mouette","Corbeau","Perroquet","Flamant rose","Canari","Colombe","Mouette d'or"]};
+const LANG=(navigator.languages?.length?navigator.languages:[navigator.language||'en'])[0].slice(0,2).toLowerCase(),TX=Object.fromEntries((TEXT[LANG]||TEXT.en).map((v,i)=>[KEYS[i],v]));
+const z=(k,...a)=>(TX[k]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
+document.documentElement.lang=TEXT[LANG]?LANG:'en';
+for(const e of document.querySelectorAll('[data-z]'))e.textContent=z(e.dataset.z);
+$('nick').placeholder=z('nick');$('nick').setAttribute('aria-label',z('nick'));
+const SEA=652,BR=16;let VW=390,u=1;
+function size(){const d=Math.min(devicePixelRatio||1,2.5);c.width=innerWidth*d;c.height=innerHeight*d;u=innerHeight/740;VW=innerWidth/u;x.setTransform(d*u,0,0,d*u,0,0)}
+addEventListener('resize',size);size();
+let sv={best:0,own:['marti'],bird:'marti',snd:true,stars:0,md:''};try{Object.assign(sv,JSON.parse(localStorage.getItem('simit_kap')||'{}'))}catch{}
+const save=()=>{try{localStorage.setItem('simit_kap',JSON.stringify(sv))}catch{}};
+let bt=0,mode='menu',T=0,G,parts=[],shake=0,msg=null,wait=0;
+const bx=()=>Math.min(VW*.27,210);
+function reset(){G={y:330,v:0,s:0,cam:0,obs:[],sim:[],next:VW+120,last:330,m:0,turbo:0,safe:0,got:0,f:0,tc:0,kite:0,ferry:0,rec:false};parts=[]}reset();
+// ===== ses =====
+// Hepsi kodla uretilir, disaridan ses dosyasi yok (telif sorunu cikmaz)
+let ac,out,nb0,sea0,wind0;
+function audio(){if(!ac)try{ac=new(window.AudioContext||webkitAudioContext)();rig()}catch{ac=null}if(sv.snd)ac?.resume()}
+function rig(){out=ac.createGain();out.gain.value=2;const k=ac.createDynamicsCompressor();k.threshold.value=-14;k.ratio.value=8;out.connect(k).connect(ac.destination);
+ nb0=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb0.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=R()*2-1;
+ const bed=(f,q,t)=>{const a=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();a.buffer=nb0;a.loop=true;b.type=t;b.frequency.value=f;b.Q.value=q;g.gain.value=0;a.connect(b).connect(g).connect(out);a.start();return{g:g.gain,f:b.frequency}};sea0=bed(420,.4,'lowpass');wind0=bed(700,1.6,'bandpass')}
+function tone(a,b,d=.1,v=.1,t='sine',w=0){if(!ac||!sv.snd)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+w;o.type=t;o.frequency.setValueAtTime(a,n);o.frequency.exponentialRampToValueAtTime(b,n+d);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+.008);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(out);o.start(n);o.stop(n+d+.02)}
+function hiss(a,b,d,v,q=1,w=0,t='bandpass'){if(!ac||!sv.snd)return;const o=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),n=ac.currentTime+w;o.buffer=nb0;f.type=t;f.Q.value=q;f.frequency.setValueAtTime(a,n);f.frequency.exponentialRampToValueAtTime(b,n+d);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+d*.25);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(f).connect(g).connect(out);o.start(n,R());o.stop(n+d+.02)}
+const notes=(L,d=.16,v=.12,g=.085)=>L.forEach((f,i)=>{tone(f,f,d,v,'triangle',i*g);tone(f*2,f*2,d*.7,v*.3,'sine',i*g)});
+function cry(w=0,k=1){for(const[a,b,d,q]of[[1050,1500,.09,0],[1500,820,.2,.085]]){tone(a*k,b*k,d,.07,'sawtooth',w+q);tone(a*k*1.01,b*k*1.01,d,.05,'square',w+q)}}
+const SFX={
+ tap(){tone(520,700,.07,.2,'triangle')},
+ flap(){hiss(500+R()*150,1500,.15,.55,1);tone(260,420,.09,.1)},
+ simit(k){const f=620*2**(Math.min(k,10)/12);hiss(3200,1800,.06,.6,1.4);hiss(2600,1500,.06,.5,1.4,.06);tone(f,f*1.5,.15,.17,'triangle')},
+ pass(){tone(980,1180,.09,.11)},
+ level(){notes([523,784],.2,.11)},
+ near(){notes([660,660],.09,.1,.13)},
+ record(){notes([523,659,784,1047],.22,.13);cry(.42)},
+ gust(){hiss(300,2200,.8,.45,.8);notes([440,587,880],.2,.09,.07)},
+ horn(){tone(147,146,.7,.09,'sawtooth');tone(185,184,.7,.06,'sawtooth')},
+ kite(){hiss(900,1700,.25,.45,2)},
+ crash(){hiss(900,120,.28,.6,.7);tone(190,55,.3,.25,'triangle');cry(.1,.72)},
+ splash(){hiss(1800,260,.55,.6,.6);hiss(3500,900,.35,.25,.8,.08);for(let i=0;i<4;i++)tone(300+R()*200,700+R()*300,.07,.06,'sine',.22+i*.09)},
+ bird(){notes([587,740,880,1175,1480],.2,.11,.08);cry(.5,1.2)},
+ task(){notes([659,880,1109],.2,.12)},
+ gull(){cry(0,.95);cry(.32,1.08)}
+};
+function beds(){if(!ac)return;const p=sv.snd&&mode!=='over'&&!document.hidden,n=ac.currentTime;sea0.g.setTargetAtTime(p?.05+.022*Math.sin(T*.9):0,n,.25);const t=p&&mode==='play'&&G.turbo>0;wind0.g.setTargetAtTime(t?.16:0,n,.12);if(t)wind0.f.setTargetAtTime(800+300*Math.sin(T*7),n,.05)}
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():sv.snd&&ac.resume()});
+document.addEventListener('click',e=>{if(e.target.closest('button')){audio();SFX.tap()}});
+// ===== dunya =====
+// zorluk 0'dan 1'e yumusakca cikar, hic durmaz ama hep gecilebilir kalir
+const lv=()=>1-Math.exp(-G.s/CFG.ramp),spd=()=>CFG.speed+(CFG.speedMax-CFG.speed)*lv(),gap=()=>CFG.gap-(CFG.gap-CFG.gapMin)*lv();
+const LEVEL={10:'l10',20:'l20',35:'l35'};
+const roof=o=>o.c-o.g/2+(o.mv?(Math.sin(T*1.7+o.x)+1)*12:0);
+function spawn(){
+ const X=G.next,r=R(),t=G.s+G.obs.length<3||r<.6?'gate':r<.82?'kite':'ferry',o={t,x:X,done:false};
+ if(t==='gate'){const q=gap();o.c=Math.max(q/2+62,Math.min(SEA-q/2-62,G.last+(R()-.5)*340));o.g=q;o.hw=29;o.mv=G.s>=CFG.cloudsMove;G.sim.push({x:X,y:o.c})}
+ else if(t==='kite'){o.b=200+R()*210;o.c=o.b<300?o.b+150:o.b-150;o.am=G.s>=CFG.kitesWild?50:26;o.col=['#e8322b','#1f5fe0','#25b35a'][R()*3|0];for(let i=-1;i<2;i++)G.sim.push({x:X+i*38,y:o.c+Math.abs(i)*12})}
+ else{o.c=360;for(let i=-2;i<3;i++)G.sim.push({x:X+i*40,y:330+i*i*15})}
+ G.last=o.c;G.obs.push(o);G.next+=t==='ferry'?285:250+Math.min(30,G.s)}
+const kY=o=>o.b+Math.sin(T*1.7+o.x)*o.am;
+function hit(o){const X=G.cam+bx(),d=Math.abs(X-o.x);
+ if(o.t==='gate'){if(d>o.hw+BR-4)return false;const e=Math.max(0,d-o.hw),h=Math.sqrt(Math.max(0,(BR-3)**2-e*e));return G.y-h<roof(o)||G.y+h>o.c+o.g/2}
+ if(o.t==='kite')return Math.hypot(X-o.x,G.y-kY(o))<BR+23;
+ return(d<78+BR&&G.y>SEA-64-BR)||(d<15+BR&&G.y>SEA-112-BR)}
+function puff(X,Y,n,col){if(!calm)for(let i=0;i<n;i++)parts.push({x:X,y:Y,a:(R()-.5)*300,b:-R()*260,r:2+R()*4,l:1,c:col[i%col.length]})}
+function say(t){msg={t,l:1}}
+function flap(){if(mode==='ready'){mode='play'}if(mode!=='play'||G.turbo>0)return;G.v=-CFG.flap;G.f=1;SFX.flap()}
+function die(){mode='dead';wait=.75;shake=1;G.v=-330;G.y>SEA-20?SFX.splash():SFX.crash();puff(G.cam+bx(),G.y,16,['#fff',bird().b,bird().w]);try{navigator.vibrate?.(60)}catch{}}
+function step(d){
+ T+=d;if((bt-=d)<0){bt=.1;beds()}shake=Math.max(0,shake-d*3);if(msg&&(msg.l-=d*.9)<0)msg=null;G.f=Math.max(0,G.f-d*4);
+ parts=parts.filter(p=>{p.l-=d*1.6;p.b+=700*d;p.x+=p.a*d;p.y+=p.b*d;return p.l>0});
+ if(mode==='menu'||mode==='ready'){G.cam+=70*d;G.next=Math.max(G.next,G.cam+VW+120);G.y+=((mode==='menu'?400:330)+Math.sin(T*3)*10-G.y)*Math.min(1,d*6);return}
+ if(mode==='dead'){G.v+=CFG.gravity*d;G.y=Math.min(SEA+20,G.y+G.v*d);if((wait-=d)<=0)over();return}
+ if(mode!=='play')return;
+ const X=()=>G.cam+bx();G.cam+=spd()*(G.turbo>0?2.1:1)*d;G.safe=Math.max(0,G.safe-d);
+ if(G.turbo>0){const o=G.obs.find(a=>a.x>X()-40);G.y+=((o?o.c:330)-G.y)*Math.min(1,d*9);G.v=0;if((G.turbo-=d)<=0){G.safe=1.4;G.m=0;G.v=-250}}
+ else{G.v=Math.min(620,G.v+CFG.gravity*d);G.y+=G.v*d;if(G.y<BR){G.y=BR;G.v=Math.max(0,G.v)}}
+ while(G.next<G.cam+VW+320)spawn();
+ for(const o of G.obs){if(o.t==='ferry'&&!o.h&&o.x<G.cam+VW-30){o.h=true;SFX.horn()}}
+ for(const o of G.obs)if(!o.done&&o.x<X()-20){o.done=true;G.s++;if(o.t!=='gate')G[o.t]++;$('sc').textContent=G.s;if(LEVEL[G.s]||G.s%10===0){say(LEVEL[G.s]?z(LEVEL[G.s]):G.s+'!');SFX.level()}else SFX.pass();if(o.t==='kite')SFX.kite();
+  if(sv.best>=6&&G.s===sv.best-3&&!G.rec){say(z('near'));SFX.near()}if(sv.best>0&&G.s===sv.best+1&&!G.rec){G.rec=true;say(z('rec'));SFX.record();puff(X(),G.y,24,['#fff','#ffd23f','#e8322b'])}mission()}
+ for(const s of G.sim){const dx=X()-s.x,dy=G.y-s.y,q=Math.hypot(dx,dy);if(G.turbo>0&&q<130){s.x+=dx*d*9;s.y+=dy*d*9}if(q<BR+19){s.got=true;G.got++;$('co').textContent=G.got;mission();SFX.simit(G.m);puff(s.x,s.y,4,['#b8621b','#ffe9b8']);
+  if(G.turbo<=0&&G.safe<=0&&++G.m>=CFG.turboNeed){G.turbo=CFG.turboTime;G.tc++;say(z('gust'));mission();SFX.gust()}}}
+ G.sim=G.sim.filter(s=>!s.got&&s.x>G.cam-60);G.obs=G.obs.filter(o=>o.x>G.cam-120);
+ if(G.turbo<=0){if(G.y>SEA-6){if(G.safe>0){G.y=SEA-7;G.v=-CFG.flap}else return die()}if(G.safe<=0&&G.obs.some(hit))die()}
+}
+const today=()=>tr().toISOString().slice(0,10),mis=()=>MIS[Math.floor(Date.parse(today())/DAY)%MIS.length];
+function mission(){if(sv.md===today()||!mis()[1](G))return;sv.md=today();sv.stars++;save();say(z('task'));SFX.task()}
+function misBox(){const d=sv.md===today(),k=Math.min(sv.stars,CFG.missionsForGold),L=CFG.missionsForGold;$('mis').className=d?'d':'';$('mis').children[0].textContent=z(d?'misD':'mis');$('mis').children[1].textContent=(d?z('misNo'):z('misIn',z(mis()[0])))+' '+(k>=L?z('goldOk'):z('gold',k,L))}
+function goal(){const o=[];const n=BIRDS.find(b=>isFinite(b.p)&&b.p>sv.best);if(n)o.push([n.p-G.s,z('goalB',z(n.id),n.p)]);if(G.s<sv.best)o.push([sv.best+1-G.s,z('goalR',sv.best+1-G.s)]);
+ const a=mine(),T3=rows.filter(q=>q.id!==uid&&q.wk===WK()).map(q=>num(q.ws)).sort((p,q)=>q-p)[2];if(T3&&a.ws<=T3)o.push([T3+1-G.s,z('goalW',T3+1-G.s)]);o.sort((p,q)=>p[0]-q[0]);return o[0]?.[1]||''}
+// ===== siralama (Turkiye saati, hafta pazartesi baslar) =====
+const DAY=864e5,tr=()=>new Date(Date.now()+3*36e5),monday=(k=0)=>{const d=tr();d.setUTCHours(0,0,0,0);return new Date(+d-((d.getUTCDay()+6)%7+7*k)*DAY)},WK=(k=0)=>monday(k).toISOString().slice(0,10),MK=()=>tr().toISOString().slice(0,7);
+let store=null,uid=null,rows=[],tab='w',state='load',busy=false,again=false,synced=false;
+const esc=t=>String(t).replace(/[&<>"']/g,a=>`&#${a.charCodeAt(0)};`),num=v=>Math.max(0,Math.floor(Number(v)||0));
+const mine=()=>sv.r??=({wk:'',ws:0,wt:0,mk:'',ms:0,mt:0,lk:'',ls:0});
+function roll(){const a=mine();if(a.wk!==WK()){if(a.wk===WK(1)){a.lk=a.wk;a.ls=a.ws}a.wk=WK();a.ws=0;a.wt=0}if(a.mk!==MK()){a.mk=MK();a.ms=0;a.mt=0}return a}
+function rankScore(n){const a=roll();let up=false;if(n>a.ws){a.ws=n;a.wt=Date.now();up=true}if(n>a.ms){a.ms=n;a.mt=Date.now();up=true}save();if(up)push()}
+async function push(){if(!store||!uid||!synced||!sv.nick)return;if(busy){again=true;return}busy=true;try{await store.doc('scores/'+uid).set({n:sv.nick,b:sv.bird,...roll()});state=''}catch(e){state=e?.code==='invalid_argument'?'noperm':'fail'}busy=false;ranks();if(again){again=false;push()}}
+function val(a){if(tab==='w')return a.wk===WK()?[num(a.ws),num(a.wt)]:[0,0];if(tab==='m')return a.mk===MK()?[num(a.ms),num(a.mt)]:[0,0];return a.wk===WK(1)?[num(a.ws),num(a.wt)]:a.lk===WK(1)?[num(a.ls),0]:[0,0]}
+function ranks(){if($('rank').hidden)return;roll();
+ const all=rows.filter(a=>a.id!==uid);if(sv.nick)all.push({id:uid,me:1,n:sv.nick,b:sv.bird,...mine()});
+ const L=all.map(a=>({...a,v:val(a)})).filter(a=>a.v[0]>0).sort((a,b)=>b.v[0]-a.v[0]||a.v[1]-b.v[1]),nm=a=>esc(String(a.n||z('player')).slice(0,14));
+ for(const b of $('rt').children)b.className=b.dataset.k===tab?'on':'';
+ const end=tab==='w'?+monday(-1):tab==='m'?Date.UTC(tr().getUTCFullYear(),tr().getUTCMonth()+1,1):0,h=Math.ceil((end-tr())/36e5);$('re').textContent=tab==='l'?z('final'):h>48?z('endD',Math.floor(h/24)):z('endH',h);
+ $('pod').innerHTML=[1,0,2].map(i=>`<div>${L[i]?'<canvas width="200" height="132"></canvas>':''}<span>${L[i]?nm(L[i]):z('empty')}</span><b style="background:${['#ffd23f','#d5def0','#f0a868'][i]};height:${[104,82,68][i]}px">${i+1}.<small>${L[i]?L[i].v[0]+' '+z('pts'):z('wait')}</small></b></div>`).join('');
+ let j=0;for(const i of[1,0,2])if(L[i]){const q=$('pod').querySelectorAll('canvas')[j++].getContext('2d');q.translate(96,76);q.scale(2.5,2.5);draw1(q,BIRDS.find(b=>b.id===L[i].b)||BIRDS[0],.4);if(i===0){P(q,'#ffd23f',[4,-18],[2,-29],[9,-24],[13,-31],[17,-24],[24,-29],[22,-18])}}
+ const me=L.findIndex(a=>a.me);$('rl').innerHTML=L.slice(3,30).map((a,i)=>`<li class="${a.me?'me':''}"><b>${i+4}.</b><span>${nm(a)}</span><b>${a.v[0]}</b></li>`).join('')+(me>=30?`<li class="me"><b>${me+1}.</b><span>${nm(L[me])}</span><b>${L[me].v[0]}</b></li>`:'');
+ $('rp').hidden=!CFG.prizes;$('rp').textContent=CFG.prizes||'';$('nm').textContent=sv.nick?state&&z(state):z('need')}
+function openRank(){audio();$('nick').value=sv.nick||'';$('rank').hidden=false;$('rank').scrollTop=0;ranks()}
+for(const b of document.querySelectorAll('.rk'))b.onclick=openRank;$('rc').onclick=()=>$('rank').hidden=true;
+$('rt').onclick=e=>{if(e.target.dataset.k){tab=e.target.dataset.k;ranks()}};
+$('nf').onsubmit=e=>{e.preventDefault();const n=$('nick').value.replace(/[^\p{L}\p{N} _-]/gu,'').replace(/\s+/g,' ').trim();if(n.length<2){$('nm').textContent=z('short');return}sv.nick=n;$('nick').value=n;$('nick').blur();save();ranks();push()};
+(async()=>{const off='off';try{const[a,b]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);uid=await b?.id?.()||null;if(!a){state=off;return ranks()}store=a;
+ const t=setTimeout(()=>{if(!synced){state='unreach';ranks()}},10000);
+ store.collection('scores').onSnapshot(q=>{rows=q.docs.map(d=>({...d.data(),id:d.id}));if(!q.metadata.fromCache&&!synced){synced=true;clearTimeout(t);state='';const o=rows.find(x=>x.id===uid),m=roll();if(o){if(!sv.nick)sv.nick=String(o.n||'').slice(0,14);if(o.wk===m.wk&&num(o.ws)>m.ws){m.ws=num(o.ws);m.wt=num(o.wt)}if(o.mk===m.mk&&num(o.ms)>m.ms){m.ms=num(o.ms);m.mt=num(o.mt)}if(o.wk===WK(1)){m.lk=o.wk;m.ls=num(o.ws)}else if(o.lk===WK(1)){m.lk=o.lk;m.ls=num(o.ls)}save()}if(sv.nick&&(!o||num(o.ws)<m.ws||num(o.ms)<m.ms||o.wk!==m.wk&&m.ws>0))push()}ranks()},()=>{clearTimeout(t);state='lost';ranks()})}catch{state=off;ranks()}})();
+function over(){rankScore(G.s);const old=sv.best;mode='over';const rec=G.s>sv.best;if(rec)sv.best=G.s;save();const NEW=BIRDS.filter(b=>b.p>old&&b.p<=sv.best);if(NEW.length)SFX.bird();$('ot').textContent=z(rec?'rec':'ot0');$('os').textContent=G.s;$('ob').textContent=(a=>a.length?z('newb',z(a.at(-1).id)):z('ob',sv.best,G.got))(NEW);const nb=BIRDS.find(b=>!has(b)&&b.id!==tryB);$('cont').hidden=!nb;if(nb){$('cont').dataset.b=nb.id;$('cont').textContent=CFG.ads&&!CFG.premium?z('cont',z(nb.id)):z('contP',z(nb.id))}games++;$('goal').textContent=Date.now()-t0>40*6e4?(t0=Date.now(),z('rest')):goal();$('sc').textContent='';inter(()=>$('over').hidden=false)}
+// ===== reklam: magaza surumunde yalniz bu islev degisecek =====
+// 1) rewarded: oyuncu ister, karsiliginda bir sey alir  2) inter: kaza ile skor ekrani arasinda, seyrek. Dugmeye basinca ASLA cikmaz (Google kurali)
+let games=0,lastAd=Date.now(),t0=Date.now(),tryB=null;
+function inter(done){if(!CFG.ads||CFG.premium||games<CFG.interEvery||Date.now()-lastAd<CFG.interGap*1e3)return done();rewarded(done,z('inter'))}
+function rewarded(done,w=z('rew')){if(!CFG.ads||CFG.premium)return done();$('aw').textContent=w;games=0;let n=CFG.adSeconds;$('ad').hidden=false;$('at').textContent=n;const i=setInterval(()=>{if(--n>0)return void($('at').textContent=n);clearInterval(i);$('ad').hidden=true;lastAd=Date.now();done()},1000)}
+function start(){audio();reset();G.next=G.cam+Math.max(VW,390)+90;mode='ready';SFX.gull();$('menu').hidden=$('over').hidden=true;hud()}
+function hud(){$('co').textContent=G.got;$('co').style.visibility=mode==='menu'?'hidden':'';$('sc').textContent=mode==='menu'?'':G.s;misBox();$('snd').textContent=z(sv.snd?'snd1':'snd0');$('bst').textContent=sv.best?z('best',sv.best):z('tag')}
+$('play').onclick=()=>{tryB=null;start()};$('again').onclick=()=>{tryB=null;start()};
+for(const b of document.querySelectorAll('.ban'))b.hidden=!CFG.ads||CFG.premium;
+// reklam odulu yalniz gorunus: puana ve siralamaya etkisi yok
+const tryBird=id=>rewarded(()=>{$('shop').hidden=true;tryB=id;start()});
+$('cont').onclick=()=>{audio();tryBird($('cont').dataset.b)};
+$('home').onclick=()=>{tryB=null;reset();mode='menu';$('over').hidden=true;$('menu').hidden=false;hud()};
+$('snd').onclick=()=>{sv.snd=!sv.snd;save();if(sv.snd)audio();else ac?.suspend();hud()};
+c.addEventListener('pointerdown',e=>{e.preventDefault();audio();if(mode==='hold')mode='play';flap()});
+addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='ArrowUp')&&!e.repeat&&['ready','play','hold'].includes(mode)){e.preventDefault();if(mode==='hold')mode='play';flap()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')mode='hold'});
+// ===== kuslar =====
+const has=b=>(b.m?sv.stars>=b.m:b.p<=sv.best)||sv.own.includes(b.id);
+const bird=()=>BIRDS.find(b=>b.id===(tryB||sv.bird))||BIRDS[0];
+function shop(){$('gr').innerHTML=BIRDS.map(b=>{const o=has(b);return`<button data-b="${b.id}" class="${b.id===sv.bird?'on':''}"><canvas width="320" height="184"></canvas>${z(b.id)}<small>${b.id===sv.bird?z('sel'):o?z('pick'):(b.m?z('daily',Math.min(sv.stars,b.m),b.m):z('inOne',b.p))+`<br><u>${z(CFG.ads&&!CFG.premium?'try1':'try0')}</u>`}</small></button>`}).join('');
+ $('gr').querySelectorAll('canvas').forEach((k,i)=>{const q=k.getContext('2d');q.translate(155,98);q.scale(3.2,3.2);draw1(q,BIRDS[i],.4)})}
+$('gr').onclick=e=>{const b=BIRDS.find(a=>a.id===e.target.closest('button')?.dataset.b);if(!b)return;if(!has(b))return tryBird(b.id);sv.bird=b.id;save();shop();hud()};
+$('bs').onclick=()=>{audio();shop();$('shop').hidden=false};$('cl').onclick=()=>$('shop').hidden=true;
+// ===== cizim =====
+function E(q,a,b,r,s,f,t=0){q.beginPath();q.ellipse(a,b,r,s,t,0,7);q.fillStyle=f;q.fill()}
+function P(q,f,...p){q.beginPath();p.forEach((a,i)=>i?q.lineTo(...a):q.moveTo(...a));q.closePath();q.fillStyle=f;q.fill()}
+const B=(a,b,w,h,r,f)=>{x.beginPath();x.roundRect(a,b,w,h,r);x.fillStyle=f;x.fill()};
+function draw1(q,b,w){ // w: -1..1 kanat
+ P(q,b.t,[-15,-2],[-33,-9],[-29,0],[-34,8],[-14,7]);E(q,0,0,21,16,b.b);E(q,13,-9,12,11,b.b);E(q,2,8,14,6,'#0000000f');
+ P(q,b.k,[22,-12],[38,-6],[22,-2]);E(q,16,-11,4.2,4.8,'#fff');E(q,17.5,-10.5,2.5,3.1,'#14152b');E(q,10,-4,3.4,2,'#ff6b6b55');
+ q.save();q.translate(-3,-2);q.rotate(-w*.9);q.beginPath();q.moveTo(8,0);q.quadraticCurveTo(-2,-16*Math.sign(w||1)-3*w,-24,-9*w-3);q.quadraticCurveTo(-14,7,8,5);q.fillStyle=b.w;q.fill();q.restore()}
+function simit(X,Y,s=1){x.save();x.translate(X,Y);x.rotate(Math.sin(T*2+X)*.3);x.scale(s,s);x.lineWidth=8.5;x.strokeStyle='#8a4210';x.beginPath();x.arc(0,1.3,11,0,7);x.stroke();x.lineWidth=7;x.strokeStyle='#cf7a26';x.beginPath();x.arc(0,0,11,0,7);x.stroke();for(let i=0;i<9;i++)E(x,Math.cos(i*.7+.2)*(10+i%3),Math.sin(i*.7+.2)*(10+i%3),1.6,1,'#fff1c9',i);x.restore()}
+function back(){
+ const k=Math.floor(G.s/15)%3,[a,b,h]=SK[k];x.fillStyle=a;x.fillRect(0,0,VW,740);const n=k===2;
+ if(n)for(let i=0;i<46;i++)E(x,(i*71.3-G.cam*.02%VW+VW*9)%VW,(i*47)%430,1.6,1.6,'#fff');
+ E(x,VW*.68,215,104,104,b);if(n){E(x,VW*.68+26,190,20,20,'#5a459c');E(x,VW*.68-38,240,13,13,'#5a459c')}
+ for(let i=0;i<5;i++){const X=((i*190-G.cam*.1)%950+950)%950-110,Y=90+i*67%230;x.globalAlpha=n?.22:.85;for(const[p,q,r]of[[0,0,23],[26,-9,29],[56,1,22]])E(x,X+p,Y+q,r,r*.8,'#fff');B(X-22,Y+2,100,18,9,'#fff');x.globalAlpha=1}
+ // uzak kiyi ve kopru
+ x.fillStyle=h;const o=G.cam*.22;x.beginPath();x.moveTo(0,SEA);for(let i=0;i<=VW+12;i+=12){const w=i+o;x.lineTo(i,SEA-46-20*Math.sin(w*.011)-11*Math.sin(w*.031))}x.lineTo(VW+12,SEA);x.fill();
+ for(let i=Math.floor(o/22)-1;i<(o+VW)/22+1;i++){const q=Math.abs(Math.sin(i*12.9)*43);x.fillRect(i*22-o,SEA-62-q%34,17,90);if(n&&i%2){x.fillStyle='#ffd66b';x.fillRect(i*22-o+5,SEA-54-q%20,4,5);x.fillStyle=h}}
+ const bp=((240-G.cam*.3)%1150+1150)%1150-480;x.strokeStyle='#e8322b';x.lineWidth=7;x.beginPath();x.moveTo(bp-40,SEA-84);x.lineTo(bp+480,SEA-84);for(const q of[90,350]){x.moveTo(bp+q,SEA);x.lineTo(bp+q,SEA-214)}x.stroke();x.lineWidth=3;x.beginPath();x.moveTo(bp-40,SEA-90);x.quadraticCurveTo(bp+50,SEA-120,bp+90,SEA-212);x.quadraticCurveTo(bp+220,SEA-12,bp+350,SEA-212);x.quadraticCurveTo(bp+390,SEA-120,bp+480,SEA-90);x.stroke()}
+function sea(){x.fillStyle='#1f3fbf';x.beginPath();x.moveTo(0,740);for(let i=0;i<=VW+8;i+=8)x.lineTo(i,SEA+4+Math.sin((i+G.cam)*.06)*4);x.lineTo(VW+8,740);x.fill();x.strokeStyle='#6f8cf5';x.lineWidth=4;x.lineCap='round';for(let j=0;j<3;j++)for(let i=-1;i<VW/110+1;i++){const X=i*110+j*40-G.cam*(1+j*.12)%110;x.beginPath();x.moveTo(X,SEA+27+j*22);x.lineTo(X+26+j*9,SEA+27+j*22);x.stroke()}}
+function thing(o){
+ const X=o.x-G.cam;if(o.t==='gate'){
+  const a=roof(o),b=o.c+o.g/2;// bulut
+  B(X-27,-20,54,a+6,14,'#4b5687');for(let y=a-16;y>-30;y-=34){E(x,X-19,y,21,23,'#4b5687');E(x,X+19,y-10,21,23,'#4b5687')}E(x,X,a-19,25,19,'#5f6ba1');E(x,X-9,a-24,12,8,'#7f8bc2');
+  // fener
+  B(X-34,SEA-12,68,30,8,'#53413c');P(x,'#fff',[X-18,b+38],[X+18,b+38],[X+27,SEA+6],[X-27,SEA+6]);x.save();x.beginPath();x.moveTo(X-18,b+38);x.lineTo(X+18,b+38);x.lineTo(X+27,SEA+6);x.lineTo(X-27,SEA+6);x.clip();x.fillStyle='#e8322b';for(let y=b+58;y<SEA;y+=56)x.fillRect(X-30,y,60,27);x.fillStyle='#0000001a';x.fillRect(X+8,b,30,SEA);x.restore();
+  B(X-16,b+14,32,22,3,'#ffe27a');B(X-3,b+14,5,22,0,'#14226b');B(X-27,b+33,54,8,4,'#14226b');x.beginPath();x.arc(X,b+17,20,Math.PI,0);x.fillStyle='#e8322b';x.fill();
+ }else if(o.t==='kite'){const y=kY(o),s=Math.sin(T*2+o.x)*.12;x.strokeStyle='#14226b88';x.lineWidth=1.5;x.beginPath();x.moveTo(X,y+26);x.quadraticCurveTo(X+50,y+170,X+20,SEA);x.stroke();x.save();x.translate(X,y);x.rotate(s);x.strokeStyle=o.col;x.lineWidth=4;x.beginPath();x.moveTo(0,28);x.quadraticCurveTo(-18,46,0,60);x.quadraticCurveTo(15,74,0,90);x.stroke();P(x,o.col,[0,-36],[28,-2],[0,34],[-28,-2]);P(x,'#ffffff66',[0,-36],[28,-2],[0,-2]);P(x,'#ffffff66',[0,34],[-28,-2],[0,-2]);x.restore()
+ }else{const y=SEA+Math.sin(T*2+o.x)*2;P(x,'#14226b',[X-86,y-28],[X+86,y-28],[X+70,y+10],[X-72,y+10]);B(X-66,y-48,132,21,4,'#fff');B(X-46,y-64,90,18,4,'#fff3d1');for(let i=0;i<9;i++)B(X-59+i*13.4,y-43,8,8,2,'#3a7be0');B(X-12,y-108,24,46,3,'#ffb01f');B(X-12,y-108,24,12,3,'#14226b')}}
+function frame(){
+ x.save();if(shake>0&&!calm)x.translate(Math.sin(T*80)*8*shake,Math.cos(T*67)*5*shake);
+ back();for(const o of G.obs)thing(o);for(const s of G.sim)simit(s.x-G.cam,s.y+Math.sin(T*3+s.x)*3);
+ const X=bx(),at=mode==='menu'?VW/2-5:X;
+ if(G.turbo>0){x.strokeStyle='#ffffffb0';x.lineWidth=4;x.lineCap='round';for(let i=0;i<9;i++){const q=(i*97+T*900)%(VW+120);x.beginPath();x.moveTo(VW-q,60+i*63);x.lineTo(VW-q+70,60+i*63);x.stroke()}}
+ if(!(G.safe>0&&mode==='play'&&Math.sin(T*28)>.3)){x.save();x.translate(at,G.y);if(mode==='menu')x.scale(2.7,2.7);x.rotate(mode==='menu'||G.turbo>0?-.08:mode==='dead'?T*9:Math.max(-.45,Math.min(1,G.v/620)));draw1(x,bird(),G.f>0?Math.sin(G.f*9)*1:G.turbo>0?Math.sin(T*26):Math.sin(T*(mode==='play'?4:8))*.75);x.restore()}
+ sea();for(const p of parts){x.globalAlpha=Math.max(0,p.l);E(x,p.x-G.cam,p.y,p.r,p.r,p.c)}x.globalAlpha=1;
+ if(mode==='play'||mode==='hold'){const w=150,l=VW/2-w/2;B(l,702,w,16,8,'#ffffff3d');B(l,702,Math.max(16,w*(G.turbo>0?G.turbo/CFG.turboTime:G.m/CFG.turboNeed)),16,8,'#ffd23f');simit(l-16,710,.8)}
+ const t=mode==='ready'||mode==='hold'?z('ready'):msg?.t;if(t){x.textAlign='center';let q=38;do x.font=`800 ${q}px "Baloo 2",sans-serif`;while(x.measureText(t).width>VW-36&&(q-=2)>16);x.lineJoin='round';x.lineWidth=9;x.strokeStyle='#14226b';x.strokeText(t,VW/2,215);x.fillStyle='#fff';x.fillText(t,VW/2,215)}
+ x.restore()}
+let last=0,acc=0;function loop(t){acc+=Math.min(.05,(t-last)/1000||0);last=t;while(acc>=1/120){step(1/120);acc-=1/120}frame();requestAnimationFrame(loop)}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({s:mode==='play'||mode==='hold'?G.s:0}));
+function boot(d){if(d?.s){start();G.s=d.s}hud();requestAnimationFrame(loop)}hot?.ready?hot.ready(boot):boot(hot?.data);
+// Android geri tusu: acik pencereyi kapatir; ana ekrandaysa false doner ve uygulama kapanir
+window.geri=()=>{for(const p of['shop','rank'])if(!$(p).hidden){$(p).hidden=true;return true}if(mode==='menu')return false;if(mode==='over'){$('home').click();return true}if(mode==='play'){mode='hold';return true}if(mode==='hold'||mode==='ready'){reset();mode='menu';$('menu').hidden=false;hud();return true}return true};
+}
+</script></body></html>

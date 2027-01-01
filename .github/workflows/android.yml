@@ -1,0 +1,33 @@
+name: Android paketi
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  paket:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.13' }
+      - name: Yazi tipini ekle (Baloo 2, acik lisans OFL)
+        run: curl -fsSL -o app/src/main/assets/baloo2.ttf 'https://raw.githubusercontent.com/google/fonts/main/ofl/baloo2/Baloo2%5Bwght%5D.ttf'
+      - name: Telefonda denemek icin APK
+        run: gradle --no-daemon assembleDebug
+      - name: Magaza icin imzali AAB (imza eklendiyse)
+        env:
+          IMZA: ${{ secrets.IMZA_BASE64 }}
+          IMZA_SIFRESI: ${{ secrets.IMZA_SIFRESI }}
+        run: |
+          if [ -n "$IMZA" ]; then
+            echo "$IMZA" | base64 -d > "$RUNNER_TEMP/imza.jks"
+            IMZA_DOSYASI="$RUNNER_TEMP/imza.jks" gradle --no-daemon bundleRelease
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simit-kap
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/bundle/release/*.aab

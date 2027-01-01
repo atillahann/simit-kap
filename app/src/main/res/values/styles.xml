@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sari">#FFD23F</color>
+    <style name="Oyun" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/sari</item>
+    </style>
+</resources>
