@@ -3,3 +3,7 @@ build/
 local.properties
 *.jks
 *.keystore
+ios/SimitKap.xcodeproj/
+ios/Info.plist
+ios/cikti/
+baloo2.ttf

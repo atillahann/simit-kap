@@ -1,0 +1,34 @@
+name: iPhone paketi
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  paket:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - name: Yazi tipini ekle (Baloo 2, acik lisans OFL)
+        run: curl -fsSL -o app/src/main/assets/baloo2.ttf 'https://raw.githubusercontent.com/google/fonts/main/ofl/baloo2/Baloo2%5Bwght%5D.ttf'
+      - name: Xcode projesini olustur
+        run: brew install xcodegen && cd ios && xcodegen generate && xcodebuild -version
+      - name: Derle (simulator)
+        run: |
+          cd ios && set -o pipefail
+          xcodebuild -project SimitKap.xcodeproj -scheme SimitKap -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath cikti CODE_SIGNING_ALLOWED=NO build | grep -E "error|warning: |BUILD" 
+      - name: Sanal iPhone'da ac ve bir tur oyna
+        run: |
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'iPhone' in x['name']][-1])")
+          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b >/dev/null
+          xcrun simctl install "$id" ios/cikti/Build/Products/Debug-iphonesimulator/SimitKap.app
+          (xcrun simctl launch --console-pty "$id" com.appdeposu.simitkap -deneme -AppleLanguages "(tr)" > gunluk.txt 2>&1 &)
+          for i in $(seq 1 45); do grep -q "hazir" gunluk.txt && break; sleep 2; done
+          xcrun simctl io "$id" screenshot ekran-1.png
+          for i in $(seq 1 30); do grep -q "tur bitti" gunluk.txt && break; sleep 2; done
+          sleep 2; xcrun simctl io "$id" screenshot ekran-2.png
+          grep SIMITKAP gunluk.txt || tail -30 gunluk.txt
+          grep -q "tur bitti" gunluk.txt && ! grep -q "HATA" gunluk.txt
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: iphone-ekran, path: 'ekran-*.png' }
