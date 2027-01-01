@@ -77,7 +77,7 @@ final class OyunEkrani: UIViewController, WKScriptMessageHandler, GKGameCenterCo
         view.backgroundColor = UIColor(named: "Sari")
         view.addSubview(web)
         web.load(URLRequest(url: URL(string: "oyun://simitkap/index.html")!))
-        if deneme { kendiKendineOyna() } else { gameCenter() }
+        if !deneme { gameCenter() }
     }
 
     private func gameCenter() {
@@ -101,7 +101,10 @@ final class OyunEkrani: UIViewController, WKScriptMessageHandler, GKGameCenterCo
             e.gameCenterDelegate = self
             present(e, animated: true)
         case "gunluk":
-            if deneme { print("SIMITKAP \(g["v"] ?? "")") ; fflush(stdout) }
+            guard deneme, let y = g["v"] as? String else { return }
+            print("SIMITKAP \(y)")
+            fflush(stdout)
+            if y.hasPrefix("hazir") { kendiKendineOyna() }
         default: break
         }
     }
@@ -110,7 +113,7 @@ final class OyunEkrani: UIViewController, WKScriptMessageHandler, GKGameCenterCo
 
     /// Yalniz buluttaki otomatik denemede calisir (-deneme ile acilinca).
     private func kendiKendineOyna() {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 6) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
             self?.web.evaluateJavaScript("document.getElementById('play').click();setTimeout(()=>document.getElementById('c').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true})),800)")
         }
     }

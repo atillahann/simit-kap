@@ -23,7 +23,7 @@ jobs:
           xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b >/dev/null
           xcrun simctl install "$id" ios/cikti/Build/Products/Debug-iphonesimulator/SimitKap.app
           (xcrun simctl launch --console-pty "$id" com.appdeposu.simitkap -deneme -AppleLanguages "(tr)" > gunluk.txt 2>&1 &)
-          for i in $(seq 1 45); do grep -q "hazir" gunluk.txt && break; sleep 2; done
+          for i in $(seq 1 150); do grep -q "hazir" gunluk.txt && break; sleep 2; done
           xcrun simctl io "$id" screenshot ekran-1.png
           for i in $(seq 1 30); do grep -q "tur bitti" gunluk.txt && break; sleep 2; done
           sleep 2; xcrun simctl io "$id" screenshot ekran-2.png
